@@ -115,9 +115,9 @@ class handler(BaseHTTPRequestHandler):
             s.asked += 1
             try:
                 reply = s.agent.ask(text, key(), lambda step: events.append({"step": step, "state": s.state(False)}))
-                events.append({"reply": reply, "state": s.state()})
+                events.append({"reply": reply, "timings": s.agent.timings, "state": s.state()})
             except AgentError as e:
-                events.append({"error": str(e), "state": s.state()})
+                events.append({"error": str(e), "timings": s.agent.timings, "state": s.state()})
             except Exception as e:
                 print("error:", repr(e), flush=True)
                 s.agent.reset()

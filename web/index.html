@@ -133,7 +133,7 @@ async function ask(text){text=text.trim();if(!text||busy)return;if(!S.has_key)re
   else{ended=true;$('log').append(e.error?el('div','msg bad',e.error):rich(e.reply))}scroll()};
  try{const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text,token})}),rd=r.body.getReader(),dec=new TextDecoder();let buf='';
   for(;;){const{done,value}=await rd.read();if(done)break;buf+=dec.decode(value,{stream:true});const parts=buf.split('\n');buf=parts.pop();parts.filter(Boolean).forEach(p=>on(JSON.parse(p)))}
-  if(!ended)throw 0}catch(e){$('log').append(el('div','msg bad','انقطع الاتصال بالبرنامج. تأكد إن الشاشة السودة مفتوحة.'))}
+  if(!ended)throw 0}catch(e){$('log').append(el('div','msg bad',S.hosted?'تأخر الرد أو انقطع الاتصال. جرب مرة ثانية.':'انقطع الاتصال بالبرنامج. تأكد إن الشاشة السودة مفتوحة.'))}
  const n=ul.children.length;steps.open=false;if(n)sum.textContent=`خطوات الايجنت (${n})`;else steps.remove();
  busy=false;render();scroll();$('text').focus();if(bill)drawBill(bill)}
 $('form').onsubmit=e=>{e.preventDefault();ask($('text').value)};

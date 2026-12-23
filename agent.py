@@ -3,11 +3,13 @@
 الحلقة: يفكر -> يطلب أداة -> ننفذها -> يشوف النتيجة -> يكرر لحد ما يخلص.
 """
 import json
+import time
 import urllib.error
 import urllib.request
 
 BASE_URL = "https://generativelanguage.googleapis.com/v1beta/openai/"
-MODELS = ["gemini-3.5-flash", "gemini-3.1-flash-lite", "gemini-2.5-flash"]
+MODELS = ["gemini-3.1-flash-lite", "gemini-3.5-flash", "gemini-2.5-flash"]     # الأسرع أول
+TIMEOUT = 20         # إذا الموديل تأخر أكثر من هذا (ثانية)، نجرب اللي بعده
 MAX_STEPS = 10
 
 SYSTEM_PROMPT = """You are the sales assistant of "رفّ", a small demo online shop in Iraq. Prices are in Iraqi dinars.
@@ -58,6 +60,7 @@ class ShopAgent:
     def __init__(self, store, base_url=BASE_URL):
         self.store, self.base_url = store, base_url
         self.models = list(MODELS)
+        self.timings = []       # زمن كل رد، لمتابعة السرعة
         self.reset()
 
     def reset(self):
@@ -130,10 +133,12 @@ class ShopAgent:
             request = urllib.request.Request(
                 self.base_url + "chat/completions", json.dumps(body).encode(),
                 {"Content-Type": "application/json", "Authorization": f"Bearer {key}"})
+            started = time.time()
             try:
-                with urllib.request.urlopen(request, timeout=90) as response:
+                with urllib.request.urlopen(request, timeout=TIMEOUT) as response:
                     message = json.load(response)["choices"][0]["message"]
                 self.models.sort(key=lambda m: m != model)
+                self.timings.append(f"{model} {time.time() - started:.1f}s")
                 return message
             except urllib.error.HTTPError as e:
                 detail = e.read().decode("utf-8", "replace")
@@ -141,10 +146,16 @@ class ShopAgent:
                     raise AgentError("مفتاح الـ API غير صحيح. غيّره من زر المفتاح فوك.") from e
                 if e.code not in (404, 429) and e.code < 500:
                     raise AgentError(f"الخدمة رفضت الطلب ({e.code}): {detail[:300]}") from e
+                self.timings.append(f"{model} error {e.code}")
                 failure = "limit" if e.code == 429 else failure or f"({e.code})"
             except (KeyError, IndexError, json.JSONDecodeError):
                 failure = failure or "(رد فارغ)"
-            except OSError as e:        # انقطاع النت أو انتهاء الوقت
+            except TimeoutError:
+                failure = failure or "(تأخر بالرد)"
+            except OSError as e:        # انقطاع النت
+                if isinstance(getattr(e, "reason", None), TimeoutError):
+                    failure = failure or "(تأخر بالرد)"
+                    continue
                 raise AgentError("ماكو اتصال بالخدمة. تأكد من الإنترنت وجرب مرة ثانية.") from e
         if failure == "limit":
             raise AgentError("خلص الحد المجاني حالياً. انتظر دقيقة وجرب، وإذا بقى فالحد اليومي خلص.")
