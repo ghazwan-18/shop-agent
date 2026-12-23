@@ -90,12 +90,12 @@ const $=id=>document.getElementById(id),money=n=>n.toLocaleString('en-US')+' د.
 const COLOR={'الكترونيات':'#37475A','العاب':'#B5451F','البيت':'#4B6B3A','هدايا':'#93304F','الدراسة':'#8A5A14'};
 const LABEL={search_products:'بحث بالمنتجات',add_to_cart:'ضاف للسلة',change_quantity:'عدّل الكمية',view_cart:'شاف السلة',apply_coupon:'جرّب كود الخصم',prepare_order:'جهّز الطلب',confirm_order:'ثبّت الطلب',track_order:'تتبع الطلب'};
 const IDEAS=['أريد هدية لأمي بحدود 30 ألف','رتبلي طقم دراسة بأقل من 60 ألف','شنو عندكم للألعاب؟'];
-let S,ICONS,find='',cat='الكل',picked=null,busy=false;
+let S,ICONS,token='',find='',cat='الكل',picked=null,busy=false;
 // كل النصوص تنحط كنص عادي مو HTML، حتى ما يشتغل أي كود جاي من الموديل
 function el(tag,cls,...kids){const n=document.createElement(tag);if(cls)n.className=cls;n.append(...kids.filter(k=>k!=null));return n}
 function icon(name,size){const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 256 256');s.setAttribute('aria-hidden','true');if(size){s.setAttribute('width',size);s.setAttribute('height',size)}s.innerHTML=ICONS[name]||'';return s}
 function btn(cls,text,fn){const b=el('button',cls,text);b.type='button';b.onclick=fn;return b}
-async function post(url,data){const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});const j=await r.json();if(!r.ok)throw Error(j.error);return j}
+async function post(url,data){const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...data,token})});const j=await r.json();if(!r.ok)throw Error(j.error);if(j.token)token=j.token;return j}
 function qtyOf(id){return S.cart.items.find(i=>i.id===id)?.quantity||0}
 async function setQty(id,q){if(busy)return;try{S=await post('/api/cart',{id,quantity:q})}catch(e){}render();if($('cart').open)drawCart()}
 function stepper(p){const q=qtyOf(p.id),plus=btn('','+',()=>setQty(p.id,q+1)),minus=btn('','−',()=>setQty(p.id,q-1));plus.disabled=busy||q>=p.stock;minus.disabled=busy;plus.ariaLabel='زيد';minus.ariaLabel='نقص';return el('div','qty',plus,String(q),minus)}
@@ -124,14 +124,14 @@ async function ask(text){text=text.trim();if(!text||busy)return;if(!S.has_key)re
  busy=true;render();$('log').querySelector('.hello')?.remove();$('text').value='';
  const sum=el('summary','','دا أفكر...'),ul=el('ul'),steps=el('details','steps',sum,ul);steps.open=true;$('log').append(el('div','msg me',text),steps);scroll();
  let bill=null,ended=false;
- const on=e=>{if(e.state)S=e.state;
+ const on=e=>{if(e.state){S=e.state;if(S.token)token=S.token}
   if(e.step){const s=e.step,bad=s.output.error;sum.textContent=(LABEL[s.tool]||s.tool)+'...';
    const pre=el('pre','',pretty(s.input)+'\n→ '+JSON.stringify(s.output));pre.dir='ltr';
    ul.append(el('li',bad?'err':'',el('b','',LABEL[s.tool]||s.tool),' ',el('bdi','',s.tool),pre));
    if(s.tool==='search_products'&&s.output.products?.length)picked=s.output.products.map(p=>p.id);
    if(s.tool==='confirm_order'&&!bad){bill=s.output;picked=null}render()}
   else{ended=true;$('log').append(e.error?el('div','msg bad',e.error):rich(e.reply))}scroll()};
- try{const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text})}),rd=r.body.getReader(),dec=new TextDecoder();let buf='';
+ try{const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text,token})}),rd=r.body.getReader(),dec=new TextDecoder();let buf='';
   for(;;){const{done,value}=await rd.read();if(done)break;buf+=dec.decode(value,{stream:true});const parts=buf.split('\n');buf=parts.pop();parts.filter(Boolean).forEach(p=>on(JSON.parse(p)))}
   if(!ended)throw 0}catch(e){$('log').append(el('div','msg bad','انقطع الاتصال بالبرنامج. تأكد إن الشاشة السودة مفتوحة.'))}
  const n=ul.children.length;steps.open=false;if(n)sum.textContent=`خطوات الايجنت (${n})`;else steps.remove();
