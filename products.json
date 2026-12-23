@@ -1,0 +1,202 @@
+[
+ {
+  "id": 1,
+  "name": "سماعة رأس لاسلكية",
+  "category": "الكترونيات",
+  "price": 45000,
+  "stock": 6,
+  "icon": "headphones",
+  "description": "عزل ضوضاء وبطارية 30 ساعة",
+  "tags": "سماعات صوت موسيقى بلوتوث هدية شاب headphones"
+ },
+ {
+  "id": 2,
+  "name": "ساعة ذكية",
+  "category": "الكترونيات",
+  "price": 60000,
+  "stock": 4,
+  "icon": "watch",
+  "description": "تحسب الخطوات والنوم وتوصلك الإشعارات",
+  "tags": "ساعه رياضة هدية smart watch"
+ },
+ {
+  "id": 3,
+  "name": "ماوس لاسلكي",
+  "category": "الكترونيات",
+  "price": 15000,
+  "stock": 12,
+  "icon": "mouse",
+  "description": "صامت ومريح للاستخدام الطويل",
+  "tags": "حاسبة لابتوب دراسة طالب mouse"
+ },
+ {
+  "id": 4,
+  "name": "كيبورد ميكانيكي",
+  "category": "الكترونيات",
+  "price": 55000,
+  "stock": 3,
+  "icon": "keyboard",
+  "description": "إضاءة خلفية وحروف عربية",
+  "tags": "حاسبة لابتوب العاب كيمنك keyboard gaming"
+ },
+ {
+  "id": 5,
+  "name": "سبيكر بلوتوث",
+  "category": "الكترونيات",
+  "price": 35000,
+  "stock": 7,
+  "icon": "speaker-hifi",
+  "description": "مقاوم للماء، بطارية 12 ساعة",
+  "tags": "صوت موسيقى سماعة سفرة speaker"
+ },
+ {
+  "id": 6,
+  "name": "باور بانك 20000",
+  "category": "الكترونيات",
+  "price": 25000,
+  "stock": 10,
+  "icon": "battery-charging",
+  "description": "شحن سريع لجهازين سوة",
+  "tags": "شاحن شاحنة موبايل بطارية سفر power bank"
+ },
+ {
+  "id": 7,
+  "name": "يد تحكم للألعاب",
+  "category": "العاب",
+  "price": 40000,
+  "stock": 5,
+  "icon": "game-controller",
+  "description": "تشتغل على الحاسبة والموبايل",
+  "tags": "جوستك كيمنك هدية شاب controller gaming"
+ },
+ {
+  "id": 8,
+  "name": "لعبة تركيب 1000 قطعة",
+  "category": "العاب",
+  "price": 18000,
+  "stock": 8,
+  "icon": "puzzle-piece",
+  "description": "صورة مدينة قديمة، للعائلة",
+  "tags": "بزل اطفال عائلة هدية puzzle"
+ },
+ {
+  "id": 9,
+  "name": "كرة قدم",
+  "category": "العاب",
+  "price": 20000,
+  "stock": 9,
+  "icon": "soccer-ball",
+  "description": "قياس 5، للعب الخارجي",
+  "tags": "طوبة رياضة اطفال هدية football"
+ },
+ {
+  "id": 10,
+  "name": "كوب حراري",
+  "category": "البيت",
+  "price": 12000,
+  "stock": 15,
+  "icon": "coffee",
+  "description": "يحفظ الحرارة 6 ساعات",
+  "tags": "قهوة چاي شاي طالب هدية mug"
+ },
+ {
+  "id": 11,
+  "name": "مصباح مكتب",
+  "category": "البيت",
+  "price": 22000,
+  "stock": 6,
+  "icon": "lamp",
+  "description": "ثلاث درجات إضاءة، مريح للعين",
+  "tags": "ضوء دراسة طالب لمبة lamp"
+ },
+ {
+  "id": 12,
+  "name": "نبتة منزلية",
+  "category": "البيت",
+  "price": 10000,
+  "stock": 7,
+  "icon": "potted-plant",
+  "description": "تتحمل قلة السقي",
+  "tags": "زرع ديكور هدية ام صديقة plant"
+ },
+ {
+  "id": 13,
+  "name": "طقم فناجين قهوة",
+  "category": "البيت",
+  "price": 28000,
+  "stock": 4,
+  "icon": "coffee",
+  "description": "6 فناجين سيراميك",
+  "tags": "گهوة ضيوف هدية ام والدة cups"
+ },
+ {
+  "id": 14,
+  "name": "باقة ورد",
+  "category": "هدايا",
+  "price": 25000,
+  "stock": 5,
+  "icon": "flower-tulip",
+  "description": "ورد طبيعي مع بطاقة",
+  "tags": "زهور هدية ام والدة زوجة خطيبة عيد ميلاد flowers"
+ },
+ {
+  "id": 15,
+  "name": "محفظة جلد",
+  "category": "هدايا",
+  "price": 24000,
+  "stock": 6,
+  "icon": "wallet",
+  "description": "جلد طبيعي، 8 جيوب",
+  "tags": "جزدان هدية اب والد شاب رجل wallet"
+ },
+ {
+  "id": 16,
+  "name": "نظارة شمسية",
+  "category": "هدايا",
+  "price": 30000,
+  "stock": 0,
+  "icon": "sunglasses",
+  "description": "حماية UV400",
+  "tags": "مناظر صيف هدية sunglasses"
+ },
+ {
+  "id": 17,
+  "name": "حقيبة ظهر",
+  "category": "الدراسة",
+  "price": 38000,
+  "stock": 5,
+  "icon": "backpack",
+  "description": "مكان للابتوب 15.6 ومقاومة للماء",
+  "tags": "جنطة شنطة مدرسة جامعة طالب سفر bag"
+ },
+ {
+  "id": 18,
+  "name": "دفتر ملاحظات فاخر",
+  "category": "الدراسة",
+  "price": 9000,
+  "stock": 20,
+  "icon": "notebook",
+  "description": "200 صفحة، غلاف صلب",
+  "tags": "دفاتر كتابة جامعة طالب هدية notebook"
+ },
+ {
+  "id": 19,
+  "name": "قلم حبر",
+  "category": "الدراسة",
+  "price": 16000,
+  "stock": 8,
+  "icon": "pen-nib",
+  "description": "يجي بعلبة هدية",
+  "tags": "اقلام كتابة استاذ معلم هدية pen"
+ },
+ {
+  "id": 20,
+  "name": "مظلة مطر",
+  "category": "هدايا",
+  "price": 14000,
+  "stock": 9,
+  "icon": "umbrella",
+  "description": "تنفتح تلقائياً وتنطوي",
+  "tags": "شمسية شتاء مطر umbrella"
+ }
+]
